@@ -1,0 +1,1462 @@
+/* ========================================
+   SUIS TON AUTO
+   DESIGN GENERAL
+======================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #f1f3f5;
+  background: #101216;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --background: #101216;
+  --surface: #181b21;
+  --surface-light: #20242c;
+  --border: #2a2e37;
+  --text: #f1f3f5;
+  --muted: #9299a5;
+  --accent: #9bd36a;
+}
+/* THÈME BLEU */
+:root[data-theme="blue"] {
+  --background: #101725;
+  --surface: #182235;
+  --surface-light: #22314a;
+  --border: #30415b;
+  --text: #f1f3f5;
+  --muted: #929fb3;
+  --accent: #3b82f6;
+}
+
+/* THÈME BLEU CLAIR */
+:root[data-theme="lightblue"] {
+  --background: #101e28;
+  --surface: #182b38;
+  --surface-light: #223b4b;
+  --border: #345064;
+  --text: #f1f3f5;
+  --muted: #9aafbd;
+  --accent: #38bdf8;
+}
+
+/* THÈME ROUGE */
+:root[data-theme="red"] {
+  --background: #1b1214;
+  --surface: #25191c;
+  --surface-light: #342126;
+  --border: #493039;
+  --text: #f1f3f5;
+  --muted: #b49ba1;
+  --accent: #ef4444;
+}
+
+/* THÈME ROSE */
+:root[data-theme="pink"] {
+  --background: #1d1420;
+  --surface: #281c2d;
+  --surface-light: #382640;
+  --border: #4a3553;
+  --text: #f1f3f5;
+  --muted: #b5a0bc;
+  --accent: #ff007e;
+}
+
+
+/* ========================================
+   REINITIALISATION
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ========================================
+   STRUCTURE PRINCIPALE
+======================================== */
+
+.app-container {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  padding: 30px 20px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+/* ========================================
+   IDENTITE VISUELLE
+======================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 5px 35px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #293522;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.brand h1 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-title {
+  margin: 22px 10px 10px;
+  color: #747c89;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 12px;
+  color: #aeb4bf;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.nav-link span {
+  width: 20px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.nav-link:hover {
+  background: var(--surface-light);
+  color: var(--text);
+}
+
+.nav-link.active {
+  background: #293522;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 10px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sidebar-footer small {
+  font-size: 11px;
+}
+
+/* ========================================
+   CONTENU PRINCIPAL
+======================================== */
+
+.main-content {
+  margin-left: 260px;
+  padding: 35px 45px;
+  max-width: 1800px;
+}
+
+/* ========================================
+   BARRE SUPERIEURE
+======================================== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-subtitle,
+.section-label {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.topbar h2 {
+  font-size: 23px;
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ========================================
+   ACCUEIL
+======================================== */
+
+.welcome-section {
+  margin: 30px 0;
+  padding: 35px;
+  background: linear-gradient(120deg, #202a1d, #191e1a);
+  border: 1px solid #35442b;
+  border-radius: 15px;
+}
+
+.welcome-section h2 {
+  margin-bottom: 12px;
+  font-size: 27px;
+}
+
+.welcome-section p:last-child {
+  color: #aeb6a7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   TITRES DES SECTIONS
+======================================== */
+
+.vehicle-section,
+.statistics-section {
+  margin-bottom: 35px;
+}
+
+.trips-section {
+  margin-top: 45px;
+  margin-bottom: 35px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+}
+
+/* ========================================
+   BOUTONS
+======================================== */
+
+.primary-button,
+.secondary-button {
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.primary-button {
+  margin-top: 18px;
+  color: #172011;
+  background: var(--accent);
+  border: none;
+}
+
+.primary-button:hover {
+  background: #b1e77d;
+}
+
+.secondary-button {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+}
+
+/* ========================================
+   CARTE VEHICULE
+======================================== */
+
+.vehicle-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.vehicle-placeholder {
+  width: 125px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-light);
+  border-radius: 10px;
+  font-size: 45px;
+}
+
+.vehicle-tag {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.vehicle-information h3 {
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+.vehicle-information p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   STATISTIQUES
+======================================== */
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.stat-card:hover {
+  border-color: #536346;
+  transform: translateY(-2px);
+}
+
+.stat-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.stat-icon {
+  font-size: 18px;
+}
+
+.stat-card h3 {
+  margin: 23px 0 8px;
+  font-size: 21px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   HISTORIQUE DES TRAJETS
+======================================== */
+
+.empty-state {
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #353b45;
+  border-radius: 12px;
+}
+
+.empty-icon {
+  margin-bottom: 13px;
+  font-size: 30px;
+}
+
+.empty-state h3 {
+  margin-bottom: 9px;
+  font-size: 15px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   PIED DE PAGE
+======================================== */
+
+.app-footer {
+  padding: 25px 0 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE TABLETTE
+======================================== */
+
+@media (max-width: 1100px) {
+  .main-content {
+    padding: 30px 25px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   RESPONSIVE TELEPHONE
+======================================== */
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .navigation {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 7px;
+    padding-top: 15px;
+  }
+
+  .nav-title,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav-link {
+    flex-shrink: 0;
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .nav-link span {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 22px 15px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .topbar h2 {
+    font-size: 19px;
+  }
+
+  .topbar-status {
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .welcome-section {
+    padding: 24px 18px;
+  }
+
+  .welcome-section h2 {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .section-heading h2 {
+    font-size: 17px;
+  }
+
+  .vehicle-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vehicle-placeholder {
+    width: 100%;
+    height: 100px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px 10px;
+  }
+
+  .stat-card-header {
+    font-size: 8px;
+  }
+
+  .stat-card h3 {
+    font-size: 16px;
+  }
+
+  .stat-card p {
+    font-size: 10px;
+  }
+
+  .secondary-button {
+    padding: 10px;
+    font-size: 9px;
+  }
+}
+
+/* ========================================
+   FORMULAIRE VEHICULE
+======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+}
+
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
+.vehicle-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #181b21;
+  border: 1px solid #343a43;
+  border-radius: 16px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.modal-header h2 {
+  font-size: 22px;
+}
+
+.close-modal {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #343a43;
+  border-radius: 9px;
+  background: #20242c;
+  color: #fff;
+  font-size: 25px;
+}
+
+.close-modal:hover {
+  background: #303640;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  color: #dce0e6;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0 13px;
+  color: #f1f3f5;
+  background: #20242c;
+  border: 1px solid #343a43;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #9bd36a;
+  box-shadow: 0 0 0 3px rgba(155, 211, 106, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #747c89;
+}
+
+.form-note {
+  margin-top: 20px;
+  color: #9299a5;
+  font-size: 10px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.cancel-button {
+  padding: 11px 17px;
+  color: #dce0e6;
+  background: #252a32;
+  border: 1px solid #343a43;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.cancel-button:hover {
+  background: #303640;
+}
+
+.modal-actions .primary-button {
+  margin-top: 0;
+}
+
+/* ========================================
+   FORMULAIRE SUR TELEPHONE
+======================================== */
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .vehicle-modal {
+    margin: auto 0;
+    padding: 22px 17px;
+    max-height: 94vh;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 19px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
+/* Boutons d'action des pleins */
+.fuel-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fuel-actions button {
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Bouton Modifier */
+.edit-fuel {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.edit-fuel:hover {
+  background: #22c55e;
+  color: #07110a;
+  transform: translateY(-2px);
+}
+
+/* Bouton Supprimer */
+.delete-fuel {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.delete-fuel:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.vehicle-placeholder img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ========================================
+   STATISTIQUES MENSUELLES
+======================================== */
+
+.monthly-statistics {
+  margin-top: 45px;
+}
+
+.monthly-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.monthly-subtitle {
+  color: #9298a3;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.monthly-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.monthly-filter label {
+  color: #9298a3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.monthly-filter input {
+  background: #1b1e25;
+  color: #fff;
+  border: 1px solid #30343d;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+/* Carte principale */
+
+.monthly-main-card {
+  background: linear-gradient(120deg, #1d2923, #1b211f);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 16px;
+  padding: 25px 28px;
+  margin-bottom: 16px;
+}
+
+.monthly-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c1c9c3;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.monthly-icon {
+  font-size: 21px;
+}
+
+.monthly-main-card strong {
+  display: block;
+  color: #22c55e;
+  font-size: 34px;
+  margin-top: 17px;
+  font-weight: 750;
+}
+
+.monthly-main-card p {
+  color: #929b94;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Cartes secondaires */
+
+.monthly-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.monthly-info-card {
+  background: #191c23;
+  border: 1px solid #292d36;
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.monthly-info-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aeb4bf;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.monthly-info-heading span:first-child {
+  font-size: 19px;
+}
+
+.monthly-info-card strong {
+  display: block;
+  color: #f4f6f8;
+  font-size: 23px;
+  margin-top: 20px;
+}
+
+.monthly-info-card p {
+  color: #858c98;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 700px) {
+  .monthly-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monthly-filter {
+    width: 100%;
+  }
+
+  .monthly-filter input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .monthly-secondary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .monthly-main-card {
+    padding: 22px;
+  }
+
+  .monthly-main-card strong {
+    font-size: 30px;
+  }
+
+  .monthly-info-card {
+    padding: 18px;
+  }
+}
+
+/* ========================================
+   GRAPHIQUE DE CONSOMMATION
+======================================== */
+
+.consumption-chart-section {
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+
+.consumption-chart-card {
+  background: #191c23;
+  border: 1px solid #292d36;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.chart-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.chart-summary span {
+  color: #9298a3;
+  font-size: 13px;
+}
+
+.chart-summary strong {
+  color: #22c55e;
+  font-size: 25px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+@media (max-width: 600px) {
+  .consumption-chart-card {
+    padding: 16px;
+  }
+
+  .chart-container {
+    height: 230px;
+  }
+}
+
+
+
+
+
+
+
+/* Disposition des pleins de carburant */
+#fuelHistory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+
+
+
+
+
+/* CARTES DE CARBURANT COMPACTES */
+.fuel-entry {
+  background: #191c23;
+  border: 1px solid #292e38;
+  border-radius: 12px;
+  padding: 12px;
+  transition: border-color 0.2s;
+}
+
+.fuel-entry:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.fuel-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #292e38;
+}
+
+.fuel-entry-label {
+  color: #9298a3;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.fuel-entry-header h3 {
+  color: #f4f6f8;
+  font-size: 15px;
+  margin-top: 3px;
+}
+
+.fuel-status {
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.fuel-entry-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.fuel-entry-main span,
+.fuel-entry-details span {
+  color: #9298a3;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.fuel-entry-amount strong {
+  color: #22c55e;
+  font-size: 19px;
+}
+
+.fuel-entry-price strong {
+  color: #f4f6f8;
+  font-size: 15px;
+}
+
+.fuel-entry-price small {
+  font-size: 10px;
+}
+
+.fuel-entry-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #292e38;
+  border-bottom: 1px solid #292e38;
+}
+
+.fuel-entry-details strong {
+  color: #e5e7eb;
+  font-size: 12px;
+}
+
+.fuel-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.fuel-actions button {
+  flex: 1;
+  padding: 7px 5px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fuel-actions .edit-fuel {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.10);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.fuel-actions .delete-fuel {
+  color: #ef5555;
+  background: rgba(239, 85, 85, 0.08);
+  border: 1px solid rgba(239, 85, 85, 0.22);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   SUIVI GPS DES TRAJETS
+======================================== */
+
+.trip-tracking-card,
+.trip-map-card {
+  background: #191c23;
+  border: 1px solid #292d36;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.trip-tracking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trip-tracking-header h3 {
+  color: #f4f6f8;
+  font-size: 18px;
+}
+
+.trip-tracking-header p {
+  color: #9298a3;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.trip-gps-icon {
+  font-size: 27px;
+}
+
+.trip-live-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.trip-live-stats div {
+  background: #222630;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.trip-live-stats span {
+  display: block;
+  color: #9298a3;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.trip-live-stats strong {
+  color: #22c55e;
+  font-size: 22px;
+}
+
+.trip-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trip-buttons button {
+  flex: 1;
+  min-width: 150px;
+}
+
+.trip-buttons button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.trip-map-card {
+  padding: 10px;
+}
+
+#tripMap {
+  width: 100%;
+  height: 350px;
+  border-radius: 11px;
+  background: #222630;
+}
+
+.trip-history-heading {
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  .trip-tracking-card {
+    padding: 17px;
+  }
+
+  .trip-live-stats strong {
+    font-size: 19px;
+  }
+
+  #tripMap {
+    height: 260px;
+  }
+
+  .trip-buttons {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+.trip-month-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.trip-month-filter label {
+  color: #9298a3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trip-month-filter input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1b1e25;
+  color: #fff;
+  border: 1px solid #30343d;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* STATISTIQUES MENSUELLES DES TRAJETS */
+
+.trip-monthly-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 25px;
+}
+
+.trip-monthly-card {
+  background: #191c23;
+  border: 1px solid #292d36;
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.trip-monthly-card span {
+  display: block;
+  color: #aeb4bf;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trip-monthly-card strong {
+  display: block;
+  color: #f4f6f8;
+  font-size: 23px;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .trip-monthly-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .trip-monthly-card {
+    padding: 18px;
+  }
+}
+
+
+
+
+
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0 8px;
+  padding: 5px;
+  background: transparent;
+  color: #aeb4bf;
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.theme-button:hover {
+  background: #292d36;
+  color: #22c55e;
+}
+
+
+
+
+
+
+
+
+
+
+
+.theme-picker {
+  position: absolute;
+  z-index: 100;
+  margin-top: 10px;
+  padding: 16px;
+  background: #191c23;
+  border: 1px solid #30343d;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.theme-picker p {
+  color: #f4f6f8;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+
+.theme-options {
+  display: flex;
+  gap: 12px;
+}
+
+.theme-option {
+  width: 30px;
+  height: 30px;
+  padding: 3px;
+  border: 1px solid #414653;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-option span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.theme-option:hover {
+  border-color: white;
+  transform: scale(1.12);
+}
+
+
+
+
+.theme-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 13px;
+}
+
+.theme-picker-header p {
+  margin: 0;
+}
+
+.theme-picker-header button {
+  background: transparent;
+  border: none;
+  color: #9298a3;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.theme-picker-header button:hover {
+  color: #ffffff;
+}
