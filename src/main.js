@@ -2375,6 +2375,41 @@ let tripTimer = null;
 let tripCoordinates = [];
 let tripDistance = 0;
 
+// Garder l'écran allumé pendant un trajet
+let tripWakeLock = null;
+
+async function requestTripWakeLock() {
+  if (!("wakeLock" in navigator)) {
+    console.log("Wake Lock non disponible sur cet appareil.");
+    return;
+  }
+
+  try {
+    tripWakeLock = await navigator.wakeLock.request("screen");
+    console.log("Écran maintenu allumé.");
+
+    tripWakeLock.addEventListener("release", () => {
+      tripWakeLock = null;
+    });
+  } catch (error) {
+    console.log("Impossible de maintenir l'écran allumé :", error);
+  }
+}
+
+async function releaseTripWakeLock() {
+  if (tripWakeLock) {
+    await tripWakeLock.release();
+    tripWakeLock = null;
+  }
+}
+
+// Réactiver le Wake Lock si l'application revient au premier plan
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && tripStartTime) {
+    requestTripWakeLock();
+  }
+});
+
 const startTripButton = document.querySelector("#startTrip");
 const stopTripButton = document.querySelector("#stopTrip");
 
@@ -2415,6 +2450,8 @@ function updateTripDuration() {
 
 // Démarrer le GPS
 startTripButton.addEventListener("click", () => {
+  requestTripWakeLock();
+
   if (!navigator.geolocation) {
     alert("La géolocalisation n'est pas disponible sur cet appareil.");
     return;
@@ -2484,6 +2521,8 @@ startTripButton.addEventListener("click", () => {
       tripWatchId = null;
       tripStartTime = null;
 
+      releaseTripWakeLock();
+
       startTripButton.disabled = false;
       stopTripButton.disabled = true;
 
@@ -2502,6 +2541,8 @@ startTripButton.addEventListener("click", () => {
 
 // Terminer et enregistrer le trajet
 stopTripButton.addEventListener("click", () => {
+  releaseTripWakeLock();
+
   if (tripWatchId !== null) {
     navigator.geolocation.clearWatch(tripWatchId);
     tripWatchId = null;
